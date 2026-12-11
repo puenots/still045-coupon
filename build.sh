@@ -20,7 +20,7 @@ BASE_URL="https://045.djue.me"
 GA4_ID="G-4N9ENSKWVH"
 
 # "表示名|スラッグ"
-DJS=("DJ Garnet|garnet" "UE|ue" "KEIGO|keigo" "AMARI|amari" "鍋奉行|nabe" "BAPE|bape" "Yuuki|yuuki" "TAKEDA|takeda" "BOOGIE54|boogie54")
+DJS=("UE|ue" "Yuuki|yuuki" "TAKEDA|takeda" "KEIGO|keigo" "鍋奉行|nabe" "09|09" "KOGUSHI|kogushi")
 # ディスカウント (¥2,000) だけ作る配布者: STILL 045 の Instagram アカウント配布用
 DISC_ONLY_DJS=("STILL 045|still045")
 # 音楽関係者パス (¥1,000) を発行する人
@@ -68,9 +68,9 @@ echo "wrote  _template_free.html"
 
 # ルートページ: クーポン・招待セクションを除いたイベント案内（カウントダウンは残す）
 sed \
- -e 's|<title>STILL 045 — DISCOUNT PASS{{TITLE_SUFFIX}}</title>|<title>STILL 045 — 10/24 (SAT) @ BOOGIE 54</title>|' \
+ -e 's|<title>STILL 045 — DISCOUNT PASS{{TITLE_SUFFIX}}</title>|<title>STILL 045 — 12/26 (SAT) @ BOOGIE 54</title>|' \
  -e 's|<div class="subtitle">Discount Pass</div>|<div class="subtitle">The Sound of Those Days</div>|' \
- -e 's#STILL 045 | DISCOUNT PASS ¥2,500 → ¥2,000#STILL 045 | 10/24 (SAT) @ BOOGIE 54#' \
+ -e 's#STILL 045 | DISCOUNT PASS ¥2,500 → ¥2,000#STILL 045 | 12/26 (SAT) @ BOOGIE 54#' \
  -e '/<section class="invited"/,/<\/section>/d' \
  -e '/<section class="coupon"/,/<\/section>/d' \
  -e "s|{{GA4_ID}}|${GA4_ID}|g" \
@@ -109,10 +109,10 @@ write_ics() {
   printf '%s\r\n' \
     "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//djue//still045//JA" "METHOD:PUBLISH" \
     "BEGIN:VEVENT" \
-    "UID:still045-20261024-${dir}@045.djue.me" \
-    "DTSTAMP:20261015T000000Z" \
-    "DTSTART:20261024T090000Z" "DTEND:20261024T210000Z" \
-    "SUMMARY:STILL 045 R&B Special @ BOOGIE 54" \
+    "UID:still045-20261226-${dir}@045.djue.me" \
+    "DTSTAMP:20261212T000000Z" \
+    "DTSTART:20261226T090000Z" "DTEND:20261226T210000Z" \
+    "SUMMARY:STILL 045 Last Saturday of 2026 @ BOOGIE 54" \
     "LOCATION:BOOGIE 54 横浜市中区長者町6-111 B1F" \
     "DESCRIPTION:入口でパスを見せてください\\n${BASE_URL}/${dir}/" \
     "URL:${BASE_URL}/${dir}/" \
@@ -178,7 +178,7 @@ done
 {
   echo "# STILL 045 — パスURL一覧"
   echo
-  echo "10/24 (SAT) @ BOOGIE 54。DJ別のパスURL。ルートはイベント案内のみ（パスなし）。"
+  echo "12/26 (SAT) @ BOOGIE 54。DJ別のパスURL。ルートはイベント案内のみ（パスなし）。"
   echo
   echo "## URL一覧"
   echo

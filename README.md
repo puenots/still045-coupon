@@ -1,6 +1,6 @@
 # STILL 045 — パスURL一覧
 
-10/24 (SAT) @ BOOGIE 54。DJ別のパスURL。ルートはイベント案内のみ（パスなし）。
+12/26 (SAT) @ BOOGIE 54。DJ別のパスURL。ルートはイベント案内のみ（パスなし）。
 
 ## URL一覧
 
@@ -10,30 +10,26 @@
 
 | DJ | URL |
 |----|-----|
-| DJ Garnet | https://045.djue.me/garnet/ |
 | UE | https://045.djue.me/ue/ |
-| KEIGO | https://045.djue.me/keigo/ |
-| AMARI | https://045.djue.me/amari/ |
-| 鍋奉行 | https://045.djue.me/nabe/ |
-| BAPE | https://045.djue.me/bape/ |
 | Yuuki | https://045.djue.me/yuuki/ |
 | TAKEDA | https://045.djue.me/takeda/ |
-| BOOGIE54 | https://045.djue.me/boogie54/ |
+| KEIGO | https://045.djue.me/keigo/ |
+| 鍋奉行 | https://045.djue.me/nabe/ |
+| 09 | https://045.djue.me/09/ |
+| KOGUSHI | https://045.djue.me/kogushi/ |
 | STILL 045 | https://045.djue.me/still045/ |
 
 **DJ別 スペシャル（¥2,500 → ¥1,500）:**
 
 | DJ | URL |
 |----|-----|
-| DJ Garnet | https://045.djue.me/garnet-1500/ |
 | UE | https://045.djue.me/ue-1500/ |
-| KEIGO | https://045.djue.me/keigo-1500/ |
-| AMARI | https://045.djue.me/amari-1500/ |
-| 鍋奉行 | https://045.djue.me/nabe-1500/ |
-| BAPE | https://045.djue.me/bape-1500/ |
 | Yuuki | https://045.djue.me/yuuki-1500/ |
 | TAKEDA | https://045.djue.me/takeda-1500/ |
-| BOOGIE54 | https://045.djue.me/boogie54-1500/ |
+| KEIGO | https://045.djue.me/keigo-1500/ |
+| 鍋奉行 | https://045.djue.me/nabe-1500/ |
+| 09 | https://045.djue.me/09-1500/ |
+| KOGUSHI | https://045.djue.me/kogushi-1500/ |
 
 **音楽関係者（¥2,500 → ¥1,000・UEのみ発行）:**
 
