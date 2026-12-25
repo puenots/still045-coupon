@@ -36,7 +36,7 @@ sed \
  -e 's|--ticket-b: #e6b900;|--ticket-b: #2391d6;|' \
  -e 's|<div class="coupon-value">¥2,000</div>|<div class="coupon-value">¥1,000</div>|' \
  -e 's|aria-label="ディスカウントパス">|aria-label="関係者パス">|' \
- -e 's|<div class="coupon-tag"></div>|<div class="coupon-tag">音楽関係者専用</div>|' \
+ -e 's|<div class="coupon-tag"></div>|<div class="coupon-tag" style="white-space:nowrap;letter-spacing:1px;text-indent:1px">DJ・MC・ダンサー<br>アーティスト・プロモーター専用</div>|' \
  -e 's@STILL 045 | DISCOUNT PASS ¥2,500 → ¥2,000@STILL 045 | GUEST PASS ¥2,500 → ¥1,000@' \
  _template_discount.html > _template_artist.html
 echo "wrote  _template_artist.html"
@@ -61,8 +61,8 @@ sed \
  -e 's|--ticket-b: #e6b900;|--ticket-b: #ef3f90;|' \
  -e 's|<div class="coupon-value">¥2,000</div>|<div class="coupon-value">FREE</div>|' \
  -e 's|aria-label="ディスカウントパス">|aria-label="フリーパス">|' \
- -e 's|<div class="coupon-tag"></div>|<div class="coupon-tag">フリーゲスト<br><span style="letter-spacing:.5px;font-size:10px;white-space:nowrap">DJ・MC・ダンサー・オーガナイザーのみ</span></div>|' \
- -e 's@STILL 045 | DISCOUNT PASS ¥2,500 → ¥2,000@STILL 045 | FREE PASS（DJ・MC・ダンサー・オーガナイザーのみ）@' \
+ -e 's|<div class="coupon-tag"></div>|<div class="coupon-tag">フリーゲスト<br><span style="letter-spacing:.5px;font-size:10px;white-space:nowrap">DJ・MC・ダンサー<br>アーティスト・プロモーターのみ</span></div>|' \
+ -e 's@STILL 045 | DISCOUNT PASS ¥2,500 → ¥2,000@STILL 045 | FREE PASS（DJ・MC・ダンサー・アーティスト・プロモーターのみ）@' \
  _template_discount.html > _template_free.html
 echo "wrote  _template_free.html"
 
