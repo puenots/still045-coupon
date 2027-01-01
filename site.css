@@ -18,7 +18,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 32%,transparent 46%,#070605e6)}
 /* フライヤーの左端の赤い光と、右端の縦の一言 */
 .hero:before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:44px;background:linear-gradient(90deg,#ff6a4d,#d6323d 9px,#d6323d66 17px,transparent);mix-blend-mode:screen}
-.hero .tag{position:absolute;z-index:1;right:max(calc(2.4vw),10px);top:22px;writing-mode:vertical-rl;font:italic 500 15px/1 var(--di);letter-spacing:.16em;color:#fff}
+.hero .tag{position:absolute;white-space:nowrap;z-index:1;right:max(calc(2.4vw),10px);top:22px;writing-mode:vertical-rl;font:italic 500 15px/1 var(--di);letter-spacing:.16em;color:#fff}
 .hero .in{position:absolute;z-index:1;inset:auto 0 0;padding:0 max(5vw,18px) 30px}
 .hero .logo{position:absolute;z-index:1;top:24px;left:max(5vw,18px);width:min(50vw,330px)}
 .hero h1{font:600 clamp(16px,1.9vw,26px)/1.4 var(--di);letter-spacing:.01em;margin:0 0 6px}.hero h1 b{display:block;font-weight:700;font-size:min(18.6vw,76px);line-height:1;letter-spacing:0;transform:scaleX(.7);transform-origin:0 50%;white-space:nowrap}.hero h1 i{display:block;font-weight:500;font-size:clamp(25px,3vw,42px);line-height:1.25;white-space:nowrap}.hero h1 span{display:block}
@@ -57,3 +57,4 @@ footer{padding:44px 0 40px;border-top:1px solid var(--ln)}footer .w{display:grid
 
 @media(min-width:800px){.fl{grid-template-columns:repeat(3,1fr);gap:24px}.fl>:first-child{grid-column:auto}}
 .btn.pv{flex-direction:column;gap:5px;padding:9px 20px;line-height:1.15;text-align:center}.btn.pv span{font-size:19px;white-space:nowrap}.btn.pv s{font-size:16px;text-decoration-thickness:1.5px}.btn.pv small{font-size:14px}.bar .btn.pv{flex:none;gap:3px;padding:6px 14px;min-height:48px}.bar .pv span{font-size:16px}.bar .pv s{font-size:14px}.bar .pv small{font-size:12px}@media(max-width:379px){.bar span[data-d]{display:none}}
+@media(max-width:359px){.hero .tag{font-size:12px}}
