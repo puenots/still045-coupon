@@ -1,3 +1,14 @@
+User-agent: PimEyes
+User-agent: pimeyes.com crawler
+User-agent: FaceCheck
+User-agent: Clearview
+User-agent: ImagesiftBot
+User-agent: imageSpider
+User-agent: img2dataset
+User-agent: laion-huggingface-processor
+User-agent: Yandex
+Disallow: /
+
 User-agent: *
 Allow: /
 
