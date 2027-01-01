@@ -4,7 +4,7 @@
 # - スペシャル / オレンジ (¥2,500→¥1,500)                : _template_special.html  → ${slug}-1500/
 # - 音楽関係者 / ブルー (¥2,500→¥1,000・UEのみ発行)  : _template_artist.html   → ${slug}-sp/
 # - フリー / ピンク (FREE・音楽関係者のみ・UEのみ発行)  : _template_free.html     → ${slug}-free/
-# - ルート (イベント案内のみ・クーポンなし) : _template_discount.html から生成 → index.html
+# - 2/27(2027)の回 : _template_0227.html(正本)→ 0227/ 。URL は回ごとに分ける(同じ URL だと前回のリンクがまた使えてしまう)
 # URLは読めるスラッグ固定（例: /ue/ と /ue-sp/）。独自ドメイン 045.djue.me で公開。
 # チケットの地色は受付で渡すリストバンドの色と同じ（イエロー/オレンジ/ブルー/ピンク。当日客=グリーンはバンドのみ）。
 # _template_special.html / _template_artist.html / _template_free.html は _template_discount.html から派生生成する（正本は discount 側）。
@@ -66,25 +66,8 @@ sed \
  _template_discount.html > _template_free.html
 echo "wrote  _template_free.html"
 
-# ルートページ: クーポン・招待セクションを除いたイベント案内（カウントダウンは残す）
-sed \
- -e 's|<title>STILL 045 — DISCOUNT PASS{{TITLE_SUFFIX}}</title>|<title>STILL 045 — 12/26 (SAT) @ BOOGIE 54</title>|' \
- -e 's|<div class="subtitle">Discount Pass</div>|<div class="subtitle">The Sound of Those Days</div>|' \
- -e 's#STILL 045 | DISCOUNT PASS ¥2,500 → ¥2,000#STILL 045 | 12/26 (SAT) @ BOOGIE 54#' \
- -e '/<section class="invited"/,/<\/section>/d' \
- -e '/<section class="coupon"/,/<\/section>/d' \
- -e "s|{{GA4_ID}}|${GA4_ID}|g" \
- -e "s|{{BASE_URL}}|${BASE_URL}|g" \
- -e "s|{{OG_IMAGE}}|${BASE_URL}/ogp.jpg|g" \
- -e 's|{{LOGO_SRC}}|logo.png|g' \
- -e 's|{{GROUP_NOTE}}||g' \
- -e 's|{{BAND_NOTE}}||g' \
- -e 's|{{BODY_CLASS}}||g' \
- -e "s|{{PAGE_URL}}|${BASE_URL}/|g" \
- _template_discount.html > index.html
-echo "wrote  index.html"
-# ルートだけに BLOCK6 公式サイトへのリンクを出す(2027-01-01 keiju)
-perl -0pi -e 's|(    <p class="tagline">)|    <a href="https://block6.djue.me/" style="display:block;width:100%;margin:28px 0 22px;padding:14px 16px;border:1px solid currentColor;border-radius:12px;color:inherit;text-decoration:none;text-align:center;font-weight:700;line-height:1.5">BLOCK6 公式サイト<span style="display:block;font-size:12px;font-weight:500;opacity:.75">HIP-HOP / R&amp;B / REGGAE @ Boogie54 Yokohama</span></a>\n\n$1|' index.html
+# トップ(index.html)と events/ guide/ djs/ img/ v/ wall/ は公式サイト。ここでは作らない(2027-01-01〜)。
+# 元=~/Documents/djue/still045-site/site/build_site.py の dist/ を上書きで入れる。パスの noindex はそのまま。
 
 # (dj, slug) を1行ずつ書く一時ファイル
 disc_map=$(mktemp)
@@ -105,16 +88,17 @@ BAND_NOTE_SPECIAL=""
 BAND_NOTE_ARTIST=""
 BAND_NOTE_FREE=""
 
-# カレンダー登録用 .ics(当日 15:00 に通知・説明欄にそのページのパス URL)
+# カレンダー登録用 .ics(当日 15:00 に通知・説明欄にそのページのパス URL)。回ごとに下の4つを替える
+ICS_DAY="20261226"; ICS_STAMP="20261212T000000Z"; ICS_TITLE="STILL 045 Last Saturday of 2026 @ BOOGIE 54"
 write_ics() {
   local dir="$1"
   printf '%s\r\n' \
     "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//djue//still045//JA" "METHOD:PUBLISH" \
     "BEGIN:VEVENT" \
-    "UID:still045-20261226-${dir}@045.djue.me" \
-    "DTSTAMP:20261212T000000Z" \
-    "DTSTART:20261226T090000Z" "DTEND:20261226T210000Z" \
-    "SUMMARY:STILL 045 Last Saturday of 2026 @ BOOGIE 54" \
+    "UID:still045-${ICS_DAY}-${dir}@045.djue.me" \
+    "DTSTAMP:${ICS_STAMP}" \
+    "DTSTART:${ICS_DAY}T090000Z" "DTEND:${ICS_DAY}T210000Z" \
+    "SUMMARY:${ICS_TITLE}" \
     "LOCATION:BOOGIE 54 横浜市中区長者町6-111 B1F" \
     "DESCRIPTION:入口でパスを見せてください\\n${BASE_URL}/${dir}/" \
     "URL:${BASE_URL}/${dir}/" \
@@ -177,14 +161,23 @@ for entry in "${FREE_DJS[@]}"; do
   generate "$dj" "${slug}-free" "_template_free.html" "$free_map" "$GROUP_NOTE_FREE" "$BAND_NOTE_FREE"
 done
 
+# ── 2/27(2027)の回 ── /0227/ = 公式サイトに来た人に渡す ¥2,000 パス(イエローのバンド・2027-01-01 keiju)。
+# DJ が自分のお客さんに配る分を作るときは /0227/ue/ の形で足す(ロゴの場所 ../ が1段深くなるので generate を直すこと)。
+map_0227=$(mktemp)
+trap 'rm -f "$disc_map" "$special_map" "$artist_map" "$free_map" "$map_0227"' EXIT
+ICS_DAY="20270227"; ICS_STAMP="20270101T000000Z"; ICS_TITLE="STILL 045 @ BOOGIE 54"
+generate "STILL 045" "0227" "_template_0227.html" "$map_0227" "$GROUP_NOTE_DISCOUNT" "$BAND_NOTE_DISCOUNT"
+
 {
   echo "# STILL 045 — パスURL一覧"
   echo
-  echo "12/26 (SAT) @ BOOGIE 54。DJ別のパスURL。ルートはイベント案内のみ（パスなし）。"
+  echo "ルートは公式サイト: ${BASE_URL}/"
   echo
-  echo "## URL一覧"
+  echo "## 2/27 (SAT)・2027"
   echo
-  echo "**ルート（イベント案内のみ）:** ${BASE_URL}/"
+  echo "**公式サイトに来た人に渡す分（イエロー・¥2,500 → ¥2,000）:** ${BASE_URL}/0227/"
+  echo
+  echo "## 12/26 (SAT)・終了"
   echo
   echo "**DJ別 ディスカウント（¥2,500 → ¥2,000）:**"
   echo
