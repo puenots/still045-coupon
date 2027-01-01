@@ -83,6 +83,8 @@ sed \
  -e "s|{{PAGE_URL}}|${BASE_URL}/|g" \
  _template_discount.html > index.html
 echo "wrote  index.html"
+# ルートだけに BLOCK6 公式サイトへのリンクを出す(2027-01-01 keiju)
+perl -0pi -e 's|(    <p class="tagline">)|    <a href="https://block6.djue.me/" style="display:block;width:100%;margin:28px 0 22px;padding:14px 16px;border:1px solid currentColor;border-radius:12px;color:inherit;text-decoration:none;text-align:center;font-weight:700;line-height:1.5">BLOCK6 公式サイト<span style="display:block;font-size:12px;font-weight:500;opacity:.75">HIP-HOP / R&amp;B / REGGAE @ Boogie54 Yokohama</span></a>\n\n$1|' index.html
 
 # (dj, slug) を1行ずつ書く一時ファイル
 disc_map=$(mktemp)
